@@ -6,12 +6,13 @@ android {
     namespace 'com.aboezzat.videoplayer'
     compileSdk 34
 
+    def ciRun = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
     defaultConfig {
         applicationId "com.aboezzat.videoplayer"
         minSdk 21
         targetSdk 34
-        versionCode 8
-        versionName "2.1"
+        versionCode 100000 + ciRun
+        versionName "2.2.${ciRun}"
     }
 
     buildTypes {
